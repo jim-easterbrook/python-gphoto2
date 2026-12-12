@@ -101,6 +101,8 @@ class TestWidget(unittest.TestCase):
         self.assertEqual(widget.get_choice(1), choices[1])
         self.assertEqual(widget.get_value(), choices[0])
         self.assertEqual(widget.changed(), 0)
+        # Python 3 str is Unicode; exercise the string conversion in set_value.
+        self.assertIsInstance(choices[1], str)
         widget.set_value(choices[1])
         self.assertEqual(widget.get_value(), choices[1])
         widget.set_value(choices[0])

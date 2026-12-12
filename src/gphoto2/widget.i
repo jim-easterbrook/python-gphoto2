@@ -161,6 +161,10 @@ static int to_void(CameraWidget* widget, PyObject* input, void** output) {
     case GP_WIDGET_MENU:
     case GP_WIDGET_TEXT:
     case GP_WIDGET_RADIO:
+      if (PyUnicode_Check(input)) {
+        *output = (void *)PyUnicode_AsUTF8(input);
+        return *output ? SWIG_OK : SWIG_ERROR;
+      }
       return SWIG_AsCharPtrAndSize(input, (char**)output, NULL, NULL);
     default:
       PyErr_SetString(PyExc_RuntimeError, "Unsupported widget type");
